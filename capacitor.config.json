@@ -1,0 +1,6 @@
+{
+  "appId": "com.vgfake.gallery",
+  "appName": "Gallery",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#111318" }
+}
