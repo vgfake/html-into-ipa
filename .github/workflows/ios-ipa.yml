@@ -1,0 +1,28 @@
+name: iOS IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create --project-name gallery --platforms=ios .
+      - run: python3 tool/configure_platforms.py
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      # An IPA is a zip with the app inside a folder called Payload.
+      - run: |
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry gallery-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gallery-ios-ipa
+          path: gallery-unsigned.ipa
+          if-no-files-found: error
