@@ -6,11 +6,7 @@ on:
 
 jobs:
   ipa:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-14, macos-26]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +39,6 @@ jobs:
           zip -qry Gallery.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: Gallery-ipa-${{ matrix.os }}
+          name: Gallery-ipa
           path: Gallery.ipa
           if-no-files-found: error
